@@ -335,10 +335,12 @@
     if(em)fd.append('_replyto',em);
 
     btn.disabled=true;btn.textContent='Sending...';
-    fetch(ENDPOINT,{method:'POST',headers:{'Accept':'application/json'},body:fd})
+    var ctl=window.AbortController?new AbortController():null;
+    var timer=setTimeout(function(){if(ctl)ctl.abort();},20000);
+    fetch(ENDPOINT,{method:'POST',headers:{'Accept':'application/json'},body:fd,signal:ctl?ctl.signal:undefined})
       .then(function(r){return r.json().catch(function(){return {};}).then(function(j){return {ok:r.ok,j:j};});})
       .then(function(res){
-        btn.disabled=false;btn.textContent='Get My Free Estimate';
+        clearTimeout(timer);btn.disabled=false;btn.textContent='Get My Free Estimate';
         if(!res.ok||String(res.j.success)!=='true')throw new Error(res.j.message||'send failed');
         document.getElementById('dName').textContent=nameEl.value.trim().split(' ')[0];
         document.getElementById('dPhone').textContent=phone.value;
@@ -349,7 +351,7 @@
         document.getElementById('quote').scrollIntoView({behavior:'smooth',block:'start'});
       })
       .catch(function(){
-        btn.disabled=false;btn.textContent='Get My Free Estimate';
+        clearTimeout(timer);btn.disabled=false;btn.textContent='Get My Free Estimate';
         err.style.display='block';
       });
   });
