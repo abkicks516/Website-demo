@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Free Roof Estimate | Chesterfield VA Roofing (demo)</title>
+<meta name="description" content="Demo quote form made for Chesterfield VA Roofing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Josefin+Sans:wght@400;600;700&family=Playfair+Display:ital,wght@1,900&family=Quattrocento:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{--red:#c22829;--red-d:#a11f20;--gray:#4f5050;--gray-2:#5b5b5b;--muted:#6f6f6f;--line:#d9d9d9;--chev:#bdbdbd;--bg:#fdfdfd;--panel:#f4f4f4}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Quattrocento",Georgia,serif;background:var(--bg);color:var(--gray);line-height:1.6;font-size:17px}
+  a{color:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  .demo{background:var(--gray);color:#e9e9e9;font-family:"Josefin Sans",sans-serif;font-size:13px;letter-spacing:.3px;text-align:center;padding:7px 12px}
+
+  /* header: same layout as their site */
+  header{background:#fff}
+  .nav{display:flex;align-items:center;justify-content:center;gap:42px;height:84px;font-family:"Josefin Sans",sans-serif;font-size:14px;letter-spacing:1.6px;text-transform:uppercase}
+  .nav a{text-decoration:none;color:#222;padding:6px 2px}
+  .nav a.on{border-bottom:2px solid #9a9a9a}
+  .nav a.cta{color:var(--red);font-weight:700}
+  .hero img{display:block;width:100%;height:auto}
+
+  /* their "Need a free estimate? no problem!" block, now pointing at a real form */
+  .estimate{text-align:center;padding:56px 20px 10px}
+  .estimate .k{font-family:"Josefin Sans",sans-serif;font-weight:600;font-size:clamp(22px,3.2vw,30px);letter-spacing:1px;color:#111;text-transform:uppercase}
+  .estimate .np{font-family:"Playfair Display",serif;font-style:italic;font-weight:900;font-size:clamp(48px,8vw,80px);line-height:1.05;color:var(--gray-2);margin-top:2px}
+  .chev{display:flex;justify-content:center;gap:clamp(18px,4vw,40px);margin:18px 0 6px}
+  .chev svg{width:40px;height:44px}
+  .callline{font-family:"Cormorant Garamond",serif;font-size:26px;color:#111;text-align:center;margin-top:6px}
+  .callline a{text-decoration:none;color:#111;font-weight:700}
+
+  /* form card */
+  .formcard{max-width:760px;margin:26px auto 70px;background:#fff;border:1px dashed #6b6b6b;border-radius:14px;padding:34px 34px 30px;box-shadow:0 0 0 8px #fff,0 0 0 9px var(--line)}
+  .formcard h2{font-family:"Cormorant Garamond",serif;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:1px;font-size:32px;text-align:center;line-height:1.1}
+  .formcard .sub{text-align:center;color:var(--muted);margin:8px 0 24px;font-size:16px}
+  .rule{height:3px;background:linear-gradient(90deg,transparent,var(--gray) 12%,var(--gray) 88%,transparent);border-radius:3px;margin:14px auto 0;max-width:420px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+  .full{grid-column:1/-1}
+  label{display:block;font-family:"Josefin Sans",sans-serif;font-size:13px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:#222;margin-bottom:6px}
+  label .opt{color:#999;font-weight:400;text-transform:none;letter-spacing:0}
+  input,select,textarea{width:100%;font:inherit;font-size:16px;color:#222;background:#fff;border:1px solid #bfbfbf;border-radius:6px;padding:12px 13px;outline:none;transition:border-color .15s,box-shadow .15s}
+  input:focus,select:focus,textarea:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(194,40,41,.15)}
+  textarea{min-height:110px;resize:vertical}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips input{position:absolute;opacity:0;width:1px;height:1px}
+  .chips label{margin:0;text-transform:none;letter-spacing:0;font-family:"Quattrocento",serif;font-size:15px;font-weight:400;border:1px solid #bfbfbf;border-radius:999px;padding:8px 14px;cursor:pointer;color:var(--gray);background:#fff}
+  .chips input:checked+label{background:var(--red);border-color:var(--red);color:#fff}
+  .chips input:focus-visible+label{box-shadow:0 0 0 3px rgba(194,40,41,.25)}
+  .err{display:none;color:var(--red);font-size:14px;margin-top:5px}
+  .bad .err{display:block}
+  .bad input,.bad select{border-color:var(--red)}
+  .photo{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .photo input{max-width:320px;padding:9px}
+  .thumbs{display:flex;gap:8px;flex-wrap:wrap}
+  .thumbs img{width:64px;height:64px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+  .send{display:block;width:100%;margin-top:22px;background:var(--red);color:#fff;border:0;border-radius:8px;padding:16px;font-family:"Josefin Sans",sans-serif;font-weight:700;font-size:17px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer}
+  .send:hover{background:var(--red-d)}
+  .fine{text-align:center;color:#8a8a8a;font-size:14px;margin-top:12px}
+
+  /* thank-you state */
+  .done{display:none;text-align:center}
+  .done .tick{width:64px;height:64px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;margin:0 auto 14px;font-size:34px}
+  .done h3{font-family:"Cormorant Garamond",serif;font-size:34px;color:#111;line-height:1.15}
+  .done p{color:var(--muted);margin-top:8px}
+  .inbox{text-align:left;margin:26px auto 0;max-width:560px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+  .inbox .bar{background:var(--panel);padding:10px 14px;font-family:"Josefin Sans",sans-serif;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#555;border-bottom:1px solid var(--line)}
+  .inbox .subj{padding:12px 14px 0;font-weight:700;color:#111}
+  .inbox dl{display:grid;grid-template-columns:130px 1fr;gap:6px 12px;padding:12px 14px 16px;font-size:15px}
+  .inbox dt{color:#888}
+  .inbox dd{color:#222;word-break:break-word}
+  .again{margin-top:18px;background:none;border:1px solid var(--gray);color:var(--gray);border-radius:8px;padding:10px 18px;font-family:"Josefin Sans",sans-serif;font-weight:600;letter-spacing:1px;text-transform:uppercase;cursor:pointer}
+
+  /* why us, from their own site */
+  .why{background:var(--panel);padding:60px 0}
+  .why h2,.areas h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:36px;color:#111;text-align:center}
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:30px}
+  .card{background:#fff;border-radius:10px;padding:22px 20px;border-top:4px solid var(--red)}
+  .card b{display:block;font-family:"Josefin Sans",sans-serif;letter-spacing:1px;text-transform:uppercase;font-size:14px;color:#111;margin-bottom:6px}
+  .card p{font-size:15px;color:var(--muted)}
+  .areas{padding:56px 0 64px;text-align:center}
+  .areas p{max-width:760px;margin:14px auto 0;color:var(--muted)}
+  footer{background:var(--gray);color:#e6e6e6;text-align:center;padding:34px 20px;font-family:"Josefin Sans",sans-serif;letter-spacing:1px;font-size:14px}
+  footer img{width:230px;max-width:70%;display:block;margin:0 auto 14px}
+  footer a{text-decoration:none;color:#fff;font-weight:700}
+
+  @media (max-width:760px){
+    .nav{gap:16px;font-size:12px;letter-spacing:1px;height:64px}
+    .nav .hide{display:none}
+    .grid{grid-template-columns:1fr}
+    .formcard{padding:26px 18px 22px;margin:20px 14px 56px}
+    .cards{grid-template-columns:1fr 1fr}
+    .inbox dl{grid-template-columns:1fr}
+    .inbox dt{margin-top:6px}
+  }
+  @media (max-width:440px){.cards{grid-template-columns:1fr}.chev svg{width:30px}}
+</style>
+</head>
+<body>
+
+<div class="demo">Demo made for Chesterfield VA Roofing by Bills Productions. Requests sent from this page are not delivered anywhere.</div>
+
+<header>
+  <nav class="nav">
+    <a class="on" href="#">Home</a>
+    <a class="hide" href="#why">Why Us</a>
+    <a class="hide" href="#areas">Service Areas</a>
+    <a class="cta" href="#quote">Free Estimate</a>
+  </nav>
+</header>
+
+<div class="hero"><img src="hero.jpg" alt="Chesterfield VA Roofing, a Virginia Contracting Services Company" width="1374" height="499"></div>
+
+<section class="estimate">
+  <div class="k">Need a free estimate?</div>
+  <div class="np">no problem!</div>
+  <div class="chev" aria-hidden="true">
+    <svg viewBox="0 0 40 44"><g fill="none" stroke="#bdbdbd" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l14 11 14-11"/><path d="M6 18l14 11 14-11"/><path d="M6 30l14 11 14-11"/></g></svg>
+    <svg viewBox="0 0 40 44"><g fill="none" stroke="#bdbdbd" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l14 11 14-11"/><path d="M6 18l14 11 14-11"/><path d="M6 30l14 11 14-11"/></g></svg>
+    <svg viewBox="0 0 40 44"><g fill="none" stroke="#bdbdbd" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l14 11 14-11"/><path d="M6 18l14 11 14-11"/><path d="M6 30l14 11 14-11"/></g></svg>
+    <svg viewBox="0 0 40 44"><g fill="none" stroke="#bdbdbd" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l14 11 14-11"/><path d="M6 18l14 11 14-11"/><path d="M6 30l14 11 14-11"/></g></svg>
+    <svg viewBox="0 0 40 44"><g fill="none" stroke="#bdbdbd" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l14 11 14-11"/><path d="M6 18l14 11 14-11"/><path d="M6 30l14 11 14-11"/></g></svg>
+    <svg viewBox="0 0 40 44"><g fill="none" stroke="#bdbdbd" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l14 11 14-11"/><path d="M6 18l14 11 14-11"/><path d="M6 30l14 11 14-11"/></g></svg>
+  </div>
+</section>
+
+<section class="formcard" id="quote">
+  <div id="formView">
+    <h2>Request Your Free Roof Estimate</h2>
+    <div class="rule"></div>
+    <p class="sub">Free, no-commitment roof assessment. Tell us about your roof and we'll call you to set up a visit.</p>
+
+    <form id="quoteForm" novalidate>
+      <div class="grid">
+        <div class="f">
+          <label for="name">Your name</label>
+          <input id="name" name="name" autocomplete="name" required>
+          <div class="err">Please enter your name.</div>
+        </div>
+        <div class="f">
+          <label for="phone">Phone</label>
+          <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(804) 555-0123" required>
+          <div class="err">Please enter a 10-digit phone number.</div>
+        </div>
+        <div class="f">
+          <label for="email">Email <span class="opt">(optional)</span></label>
+          <input id="email" name="email" type="email" autocomplete="email">
+          <div class="err">That email doesn't look right.</div>
+        </div>
+        <div class="f">
+          <label for="addr">Property address or town</label>
+          <input id="addr" name="addr" autocomplete="street-address" placeholder="e.g. Midlothian" required>
+          <div class="err">Please tell us where the property is.</div>
+        </div>
+
+        <div class="full f" id="svcBox">
+          <label>What do you need?</label>
+          <div class="chips">
+            <input type="radio" name="service" id="s1" value="Roof leak repair"><label for="s1">Roof leak repair</label>
+            <input type="radio" name="service" id="s2" value="Storm damage"><label for="s2">Storm damage</label>
+            <input type="radio" name="service" id="s3" value="Roof replacement"><label for="s3">Roof replacement</label>
+            <input type="radio" name="service" id="s4" value="Free roof assessment"><label for="s4">Free roof assessment</label>
+            <input type="radio" name="service" id="s5" value="Church or commercial roof"><label for="s5">Church or commercial roof</label>
+            <input type="radio" name="service" id="s6" value="Something else"><label for="s6">Something else</label>
+          </div>
+          <div class="err">Please pick one.</div>
+        </div>
+
+        <div class="f">
+          <label for="roof">Roof type</label>
+          <select id="roof" name="roof">
+            <option>Not sure</option>
+            <option>Asphalt shingles</option>
+            <option>Metal / tin</option>
+            <option>Slate</option>
+            <option>Clay tile</option>
+            <option>Wood</option>
+            <option>Flat / commercial</option>
+          </select>
+        </div>
+        <div class="f">
+          <label for="when">Best time to call</label>
+          <select id="when" name="when">
+            <option>Anytime</option>
+            <option>Morning</option>
+            <option>Afternoon</option>
+            <option>Evening</option>
+          </select>
+        </div>
+
+        <div class="full f">
+          <label for="msg">Tell us what's going on <span class="opt">(optional)</span></label>
+          <textarea id="msg" name="msg" placeholder="e.g. Water stain on the bedroom ceiling after last week's storm."></textarea>
+        </div>
+
+        <div class="full f">
+          <label for="pics">Photos of the roof <span class="opt">(optional)</span></label>
+          <div class="photo">
+            <input id="pics" name="pics" type="file" accept="image/*" multiple>
+            <div class="thumbs" id="thumbs"></div>
+          </div>
+        </div>
+      </div>
+
+      <button class="send" type="submit">Get My Free Estimate</button>
+      <p class="fine">Prefer to talk? Call or text <a href="tel:+18048356142"><b>804-835-6142</b></a></p>
+    </form>
+  </div>
+
+  <div class="done" id="doneView" aria-live="polite">
+    <div class="tick">&#10003;</div>
+    <h3>Thanks, <span id="dName"></span>! Your request is in.</h3>
+    <p>We'll call you at <b id="dPhone"></b> to set up your free roof assessment.</p>
+
+    <div class="inbox">
+      <div class="bar">What lands in the roofer's inbox</div>
+      <div class="subj">New estimate request: <span id="dSvc"></span></div>
+      <dl id="dList"></dl>
+    </div>
+    <button class="again" type="button" id="again">Send another request</button>
+  </div>
+</section>
+
+<section class="why" id="why"><div class="wrap">
+  <h2>Why Chesterfield VA Roofing</h2>
+  <div class="cards">
+    <div class="card"><b>3 generations</b><p>A family business serving Chesterfield County roofs for three generations.</p></div>
+    <div class="card"><b>Licensed, bonded, insured</b><p>Fully licensed, bonded and insured in the state of Virginia.</p></div>
+    <div class="card"><b>Written estimate in 48 hrs</b><p>A clear written estimate of what will be done, the materials, and how long it takes.</p></div>
+    <div class="card"><b>Storm response 24/7</b><p>An emergency team for storm damage, and help working with your insurance adjuster.</p></div>
+  </div>
+</div></section>
+
+<section class="areas" id="areas"><div class="wrap">
+  <h2>Proudly Serving</h2>
+  <p>Chesterfield, Chester, Woodlake, Midlothian, Colonial Heights, Bon Air, Brandermill, Hopewell and beyond. Residential, church and commercial roofs: asphalt shingles, slate, metal and tin, clay tile, wood and flat roofs.</p>
+</div></section>
+
+<footer>
+  <img src="logo.png" alt="Chesterfield VA Roofing">
+  Call or text <a href="tel:+18048356142">804-835-6142</a>
+</footer>
+
+<script>
+(function(){
+  var form=document.getElementById('quoteForm');
+  var phone=document.getElementById('phone');
+  var nameEl=document.getElementById('name');
+  var pics=document.getElementById('pics');
+  var thumbs=document.getElementById('thumbs');
+
+  // format phone as (804) 555-0123 while typing
+  phone.addEventListener('input',function(){
+    var d=phone.value.replace(/\D/g,'').replace(/^1/,'').slice(0,10);
+    var out=d;
+    if(d.length>6)out='('+d.slice(0,3)+') '+d.slice(3,6)+'-'+d.slice(6);
+    else if(d.length>3)out='('+d.slice(0,3)+') '+d.slice(3);
+    else if(d.length)out='('+d;
+    phone.value=out;
+  });
+
+  // photo previews
+  pics.addEventListener('change',function(){
+    thumbs.innerHTML='';
+    Array.prototype.slice.call(pics.files,0,6).forEach(function(f){
+      if(!/^image\//.test(f.type))return;
+      var img=document.createElement('img');
+      img.alt='';
+      img.src=URL.createObjectURL(f);
+      thumbs.appendChild(img);
+    });
+  });
+
+  function setBad(el,bad){var box=el.closest('.f');if(box)box.classList.toggle('bad',bad);}
+
+  function check(){
+    var ok=true,first=null;
+    function mark(el,bad){setBad(el,bad);if(bad){ok=false;first=first||el;}}
+    var name=nameEl.value.trim();
+    mark(nameEl,name.length<2);
+    mark(phone,phone.value.replace(/\D/g,'').length!==10);
+    var em=form.email.value.trim();
+    mark(form.email,em!==''&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em));
+    mark(form.addr,form.addr.value.trim().length<2);
+    var svc=form.querySelector('input[name=service]:checked');
+    setBad(document.getElementById('s1'),!svc);if(!svc){ok=false;first=first||document.getElementById('s1');}
+    if(first){first.focus({preventScroll:true});first.closest('.f').scrollIntoView({behavior:'smooth',block:'center'});}
+    return ok;
+  }
+
+  ['name','phone','email','addr'].forEach(function(id){
+    var el=document.getElementById(id);
+    el.addEventListener('input',function(){if(el.closest('.f').classList.contains('bad'))check();});
+  });
+  form.querySelectorAll('input[name=service]').forEach(function(r){r.addEventListener('change',function(){setBad(r,false);});});
+
+  function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!check())return;
+    var svc=form.querySelector('input[name=service]:checked').value;
+    var rows=[
+      ['Name',nameEl.value.trim()],
+      ['Phone',phone.value],
+      ['Email',form.email.value.trim()||'(none given)'],
+      ['Property',form.addr.value.trim()],
+      ['Service',svc],
+      ['Roof type',form.roof.value],
+      ['Best time',form.when.value],
+      ['Details',form.msg.value.trim()||'(none)'],
+      ['Photos',pics.files.length?pics.files.length+' attached':'(none)']
+    ];
+    document.getElementById('dName').textContent=nameEl.value.trim().split(' ')[0];
+    document.getElementById('dPhone').textContent=phone.value;
+    document.getElementById('dSvc').textContent=svc;
+    document.getElementById('dList').innerHTML=rows.map(function(r){return '<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>';}).join('');
+    document.getElementById('formView').style.display='none';
+    var done=document.getElementById('doneView');
+    done.style.display='block';
+    document.getElementById('quote').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+
+  document.getElementById('again').addEventListener('click',function(){
+    form.reset();thumbs.innerHTML='';
+    document.getElementById('doneView').style.display='none';
+    document.getElementById('formView').style.display='block';
+    document.getElementById('quote').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+})();
+</script>
+</body>
+</html>
