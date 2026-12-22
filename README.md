@@ -6,3 +6,4 @@ One-page demo sites for local businesses, served with GitHub Pages.
 - tonys-auto/
 - devoss-auto/
 - chesterfield-roofing/ (demo quote form)
+- patricks-place/ (group home)
